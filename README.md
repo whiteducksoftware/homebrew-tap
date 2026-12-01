@@ -1,5 +1,15 @@
 # Homebrew Tap
 
+## Contents
+
+<!-- The update-brew-tap-toc-action generates this list. Do not edit it by hand. -->
+<!-- BEGIN TOC -->
+* Casks
+  * `azctx`
+* Formulae
+  * `lichado`
+<!-- END TOC -->
+
 ## Casks
 
 - [azctx](https://github.com/whiteducksoftware/azctx) (macOS 13 or later)

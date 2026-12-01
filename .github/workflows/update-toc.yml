@@ -1,0 +1,35 @@
+name: Update TOC
+run-name: Update TOC
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - Casks/**/*.rb
+      - Formula/**/*.rb
+      - README.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-toc
+  cancel-in-progress: false
+
+jobs:
+  update-toc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v7
+
+      - name: Update TOC
+        uses: qaware/update-brew-tap-toc-action@v5
+
+      - name: Commit & push changes
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "docs: update README TOC"
+          file_pattern: README.md
